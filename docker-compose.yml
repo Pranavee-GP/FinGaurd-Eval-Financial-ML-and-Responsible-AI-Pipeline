@@ -1,0 +1,26 @@
+services:
+  finguard-api:
+    build: .
+    container_name: finguard-api
+    env_file:
+      - .env.example
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./artifacts:/app/artifacts
+    command: >
+      sh -c "python -m finguard.cli run --config configs/baseline_experiment.yaml &&
+             uvicorn finguard.api.main:app --host 0.0.0.0 --port 8000"
+
+  finguard-ui:
+    build: .
+    container_name: finguard-ui
+    env_file:
+      - .env.example
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./artifacts:/app/artifacts
+    depends_on:
+      - finguard-api
+    command: streamlit run src/finguard/ui/dashboard.py --server.address 0.0.0.0 --server.port 8501

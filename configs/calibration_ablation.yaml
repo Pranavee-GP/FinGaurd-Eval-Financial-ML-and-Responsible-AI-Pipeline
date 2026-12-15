@@ -1,0 +1,67 @@
+experiment_name: "calibration_ablation_study"
+description: "Ablation study isolating the impact of post-hoc probability calibration (raw vs. Platt sigmoid vs. temperature scaling) on ECE and Brier Score for regulated credit-risk scoring."
+seed: 42
+artifacts_dir: "artifacts"
+
+data:
+  n_samples: 4500
+  temporal_split: true
+  train_ratio: 0.65
+  val_ratio: 0.15
+  test_ratio: 0.20
+  macro_drift_strength: 0.18
+
+models:
+  - name: "hgb_uncalibrated"
+    model_type: "hist_gradient_boosting"
+    calibrate: false
+    params:
+      max_depth: 5
+      learning_rate: 0.06
+      max_iter: 160
+      min_samples_leaf: 25
+
+  - name: "hgb_platt_calibrated"
+    model_type: "hist_gradient_boosting"
+    calibrate: true
+    calibration_method: "sigmoid"
+    params:
+      max_depth: 5
+      learning_rate: 0.06
+      max_iter: 160
+      min_samples_leaf: 25
+
+  - name: "mlp_uncalibrated"
+    model_type: "tabular_mlp"
+    calibrate: false
+    params:
+      hidden_dims: [64, 32]
+      dropout: 0.20
+      learning_rate: 0.003
+      epochs: 22
+      batch_size: 128
+
+  - name: "mlp_temp_calibrated"
+    model_type: "tabular_mlp"
+    calibrate: true
+    calibration_method: "temperature"
+    params:
+      hidden_dims: [64, 32]
+      dropout: 0.20
+      learning_rate: 0.003
+      epochs: 22
+      batch_size: 128
+
+governance:
+  decision_threshold: 0.35
+  min_roc_auc: 0.72
+  max_ece: 0.08
+  max_demographic_parity_diff: 0.20
+  max_equal_opportunity_diff: 0.20
+  min_disparate_impact_ratio: 0.70
+  max_feature_psi: 0.25
+  fairness_attribute: "age_band"
+  protected_attributes:
+    - "age_band"
+    - "region"
+  audit_explanation_samples: 20
