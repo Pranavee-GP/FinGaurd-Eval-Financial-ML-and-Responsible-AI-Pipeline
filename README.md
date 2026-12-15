@@ -4,6 +4,14 @@
 
 ---
 
+## End-to-End Video Walkthrough (98s Narrated HD Demo)
+
+[![FinGuard Eval End-to-End Walkthrough](docs/walkthrough_preview.png)](docs/finguard_eval_walkthrough.mp4)
+
+> **[Watch / Download `docs/finguard_eval_walkthrough.mp4`](docs/finguard_eval_walkthrough.mp4)** (`1280×720` HD, narrated 98s demo built from live experiment metrics, reliability curves, PSI drift charts, and real FastAPI scoring & faithfulness guardrail outputs).
+
+---
+
 ## Mapping to Regulated Financial AI & Domyn's Problem Space
 
 | Engineering Priority | Implemented in FinGuard Eval |
